@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis & Materi Tafsir - Surah At-Tariq & Al-A'la</title>
+  
+  <!-- Google Fonts: Plus Jakarta Sans (UI) & Amiri (Arabic Harakat) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              200: '#A7F3D0',
+              600: '#059669',
+              700: '#047857',
+              800: '#065F46',
+              900: '#064E3B',
+              950: '#022C22',
+            },
+            goldWarm: {
+              50: '#FFFBEB',
+              100: '#FEF3C7',
+              500: '#F59E0B',
+              600: '#D97706',
+              700: '#B45309',
+            },
+            mintBg: '#F4FBF7',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Amiri"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F4FBF7;
+      color: #064E3B;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .arabic-text {
+      font-family: 'Amiri', serif;
+      direction: rtl;
+      line-height: 2.15;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E6F4ED;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A7F3D0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #047857;
+    }
+
+    /* Slide Transition Animations */
+    .slide-enter-right {
+      animation: slideInRight 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide-enter-left {
+      animation: slideInLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-36px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .glass-nav {
+      background: rgba(244, 251, 247, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-goldWarm-100 selection:text-emeraldDeep-950">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-emeraldDeep-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 min-h-[4rem] py-2 flex items-center justify-between gap-2 sm:gap-3">
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-emeraldDeep-900 text-goldWarm-400 flex items-center justify-center shadow-sm group-hover:bg-emeraldDeep-800 transition-colors">
+          <span class="font-arabic text-2xl font-bold leading-none pt-1">ت</span>
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-extrabold text-emeraldDeep-900 tracking-tight leading-tight">TAFSIR AL-QUR'AN</h1>
+          <p class="text-[11px] font-medium text-emerald-700/70">Surah At-Tariq & Al-A'la • 2 Bab Utama</p>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <a href="https://zamwellproject.github.io/Diniyah/" class="btn-home px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-emeraldDeep-800 hover:bg-emeraldDeep-100/80 border border-emeraldDeep-200 flex items-center gap-1.5" title="Kembali ke Daftar Pelajaran">&larr; <span class="hidden sm:inline">Daftar Pelajaran</span><span class="sm:hidden">Pelajaran</span></a>
+        <button id="nav-home-btn" onclick="navigateTo('home')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emeraldDeep-900 text-white shadow-sm">
+          Beranda Kuis
+        </button>
+        <button id="nav-materi-btn" onclick="navigateTo('materi')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-emeraldDeep-900 bg-goldWarm-100/90 hover:bg-goldWarm-100 border border-goldWarm-500/30 flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-goldWarm-700" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+          <span>Pelajari Materi</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-home" class="space-y-8">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-800 text-white p-6 sm:p-10 shadow-xl">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-goldWarm-500/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute right-8 bottom-4 font-arabic text-8xl sm:text-9xl text-white/5 select-none pointer-events-none">التَّفْسِيرُ</div>
+        
+        <div class="relative z-10 max-w-2xl space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-goldWarm-300 text-xs font-semibold tracking-wide">
+            <span>BANK SOAL & RANGKUMAN TAFSIR</span>
+            <span>•</span>
+            <span>35 SOAL LENGKAP</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+            Latihan Interaktif <span class="text-goldWarm-400">Ilmu Tafsir</span> Surah At-Tariq & Al-A'la
+          </h2>
+          <p class="text-emeraldDeep-100 text-sm sm:text-base leading-relaxed">
+            Uji pemahamanmu mengenai tafsir kosakata, kandungan ayat, hukum shalat witir, serta keutamaan Surah At-Tariq dan Surah Al-A'la melalui kuis interaktif berharakat penuh.
+          </p>
+          
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="startQuiz('all')" class="px-6 py-3.5 rounded-2xl bg-goldWarm-500 hover:bg-goldWarm-600 text-emeraldDeep-950 font-extrabold text-sm sm:text-base shadow-lg shadow-goldWarm-500/20 transition-all transform active:scale-95 flex items-center gap-2">
+              <span>Mulai Semua Soal (35)</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </button>
+            <button onclick="navigateTo('materi')" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2">
+              <span>Pelajari Materi Tafsir</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Settings Bar -->
+      <div class="bg-white rounded-2xl border border-emeraldDeep-100 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h3 class="text-sm font-bold text-emeraldDeep-900">Pengaturan Mode Kuis</h3>
+          <p class="text-xs text-emerald-700/70">Sesuaikan pengalaman latihan sebelum memilih Surah di bawah</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="opt-instant-feedback" checked class="w-4 h-4 rounded text-emeraldDeep-800 focus:ring-emeraldDeep-600 border-slate-300">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Koreksi Langsung saat Klik</span>
+          </label>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+            <input type="checkbox" id="opt-shuffle" class="w-4 h-4 rounded text-emeraldDeep-800 focus:ring-emeraldDeep-600 border-slate-300">
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Acak Urutan Soal</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Bab Cards Grid -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-emeraldDeep-900">Pilih Latihan Per Surah</h3>
+          <span class="text-xs font-semibold text-emerald-700/70">Surah At-Tariq & Al-A'la</span>
+        </div>
+
+        <div id="dars-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: MATERI TAFSIR ==================== -->
+    <section id="view-materi" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl border border-emeraldDeep-100 shadow-sm">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-goldWarm-600">Ringkasan Tafsir & Kosakata</span>
+          <h2 class="text-2xl font-extrabold text-emeraldDeep-900 mt-0.5">Pelajari Materi Tafsir</h2>
+          <p class="text-xs sm:text-sm text-emerald-700/80 mt-1">Pahami makna mufradat, kandungan ayat, keutamaan surah, serta faedah hukum dari Surah At-Tariq dan Al-A'la.</p>
+        </div>
+        <button onclick="navigateTo('home')" class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-emeraldDeep-50 hover:bg-emeraldDeep-100 text-emeraldDeep-900 text-xs sm:text-sm font-bold transition-colors">
+          ← Kembali ke Menu Kuis
+        </button>
+      </div>
+
+      <!-- Bab Tabs -->
+      <div id="materi-tabs" class="flex gap-2 overflow-x-auto pb-2">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Active Materi Content Card -->
+      <div id="materi-content" class="bg-white rounded-3xl border border-emeraldDeep-100 p-6 sm:p-8 shadow-sm space-y-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QUIZ SLIDER ==================== -->
+    <section id="view-quiz" class="hidden space-y-5">
+      <!-- Quiz Header & Progress -->
+      <div class="bg-white rounded-2xl border border-emeraldDeep-100 p-4 sm:p-5 shadow-sm space-y-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span id="quiz-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-goldWarm-100 text-goldWarm-700 text-xs font-bold">Surah 1</span>
+            <h2 id="quiz-title" class="text-sm sm:text-base font-extrabold text-emeraldDeep-900 mt-1">تَفْسِيرُ سُورَةِ الطَّارِقِ</h2>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="text-right">
+              <div class="text-xs text-emerald-700/70 font-medium">Progres Soal</div>
+              <div id="quiz-counter" class="text-sm sm:text-base font-extrabold text-emeraldDeep-900">1 / 17</div>
+            </div>
+            <button onclick="confirmExitQuiz()" class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors" title="Keluar Kuis">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-2 bg-emeraldDeep-50 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emeraldDeep-800 to-goldWarm-500 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <!-- Number Navigator Pills -->
+        <div id="quiz-pills" class="flex gap-1.5 overflow-x-auto pt-1 pb-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Slide Question Card (Swipeable) -->
+      <div id="slide-wrapper" class="relative">
+        <div id="question-card" class="bg-white rounded-3xl border border-emeraldDeep-100 p-6 sm:p-8 shadow-md min-h-[380px] flex flex-col justify-between select-none">
+          <!-- Question & Options rendered here -->
+        </div>
+      </div>
+
+      <!-- Bottom Slide Controls -->
+      <div class="flex items-center justify-between gap-3 pt-1">
+        <button id="btn-prev" onclick="prevSlide()" class="px-5 py-3 rounded-2xl bg-white hover:bg-emeraldDeep-50 text-emeraldDeep-900 border border-emeraldDeep-200 font-bold text-sm transition-all disabled:opacity-40 disabled:pointer-events-none flex items-center gap-2 shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+          </svg>
+          <span>Sebelumnya</span>
+        </button>
+
+        <span class="hidden sm:inline text-xs text-slate-400 font-medium">Geser kartu atau gunakan tombol panah ← →</span>
+
+        <button id="btn-next" onclick="nextSlide()" class="px-6 py-3 rounded-2xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md">
+          <span id="btn-next-label">Selanjutnya</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: RESULTS & WRONG SUMMARY ==================== -->
+    <section id="view-result" class="hidden space-y-6">
+      <!-- Score Overview Card -->
+      <div class="bg-gradient-to-br from-emeraldDeep-950 via-emeraldDeep-900 to-emeraldDeep-800 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-2 text-center md:text-left">
+            <span class="inline-block px-3 py-1 rounded-full bg-goldWarm-500/20 text-goldWarm-300 text-xs font-bold tracking-wide">HASIL EVALUASI KUIS</span>
+            <h2 id="result-heading" class="text-2xl sm:text-3xl font-extrabold">Mumtaz! Latihan Selesai</h2>
+            <p id="result-subtext" class="text-emeraldDeep-100 text-sm max-w-lg">Berikut adalah rincian perolehan skormu serta rangkuman khusus soal-soal yang masih keliru beserta kunci jawabannya.</p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl p-4 sm:p-5">
+            <div class="text-center px-3">
+              <div id="score-percent" class="text-3xl sm:text-4xl font-extrabold text-goldWarm-400">0%</div>
+              <div class="text-[11px] uppercase tracking-wider text-emeraldDeep-200 font-semibold mt-0.5">Nilai Akhir</div>
+            </div>
+            <div class="h-12 w-px bg-white/15"></div>
+            <div class="space-y-1 text-xs sm:text-sm">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-emerald-300 font-semibold">✓ Benar:</span>
+                <span id="score-correct" class="font-bold">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-rose-300 font-semibold">✕ Salah / Kosong:</span>
+                <span id="score-wrong" class="font-bold">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-emeraldDeep-200 font-semibold">Total Soal:</span>
+                <span id="score-total" class="font-bold">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-3">
+          <button id="btn-retry-wrong" onclick="retryWrongQuestions()" class="px-5 py-3 rounded-xl bg-goldWarm-500 hover:bg-goldWarm-600 text-emeraldDeep-950 font-extrabold text-xs sm:text-sm transition-all shadow-md">
+            Ulangi Hanya Soal yang Salah
+          </button>
+          <button onclick="restartCurrentQuiz()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition-all">
+            Ulangi Semua Soal Ini
+          </button>
+          <button onclick="navigateTo('home')" class="px-5 py-3 rounded-xl bg-transparent hover:bg-white/10 text-emeraldDeep-200 hover:text-white font-semibold text-xs sm:text-sm transition-all">
+            Pilih Surah Lain
+          </button>
+        </div>
+      </div>
+
+      <!-- Wrong Answers Summary Section -->
+      <div id="wrong-summary-container" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-emeraldDeep-100 py-5 text-center text-xs text-emerald-700/60">
+    Aplikasi Kuis & Materi Tafsir Al-Qur'an • Surah At-Tariq & Surah Al-A'la
+  </footer>
+
+  <!-- ==================== JAVASCRIPT DATA & LOGIC ==================== -->
+  <script>
+    // 1. DATA MATERI TAFSIR (2 SURAH)
+    const MATERI_DATA = [
+      {
+        id: 'bab1',
+        badge: 'Surah 1',
+        arabicTitle: 'تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        indoTitle: 'Tafsir Surah At-Tariq (Makkiyah • 17 Ayat)',
+        summary: 'Surah At-Tariq adalah surah Makkiyah yang menegaskan bahwa setiap jiwa memiliki malaikat penjaga dan pencatat amal, serta membuktikan kekuasaan Allah dalam menghidupkan kembali manusia pada hari ditampakkannya segala rahasia.',
+        kaidah: [
+          'Secara bahasa, "At-Tariq" (الطَّارِقُ) bermakna sesuatu yang datang pada waktu malam, dan yang dimaksud adalah bintang yang cahayanya menembus kegelapan malam (النَّجْمُ الثَّاقِبُ).',
+          'Setiap jiwa dijaga oleh malaikat (رَقِيبٌ dan عَتِيدٌ) yang mencatat seluruh ucapan dan amal baik maupun buruk (QS. Qaf: 17-18).',
+          'Manusia diciptakan dari air mani yang memancar (مَاءٍ دَافِقٍ) dari tulang sulbi dan tulang dada, sehingga Allah sangat kuasa mengembalikannya (مَعَادٌ) setelah mati.',
+          'Al-Qur\'an adalah firman pemisah (قَوْلٌ فَصْلٌ) yang membedakan antara kebenaran dan kebatilan serta sama sekali bukan senda gurau.'
+        ],
+        tableHeaders: ['Lafaz / Ayat', 'Makna Tafsir', 'Keterangan'],
+        tableRows: [
+          ['النَّجْمُ الثَّاقِبُ', 'النَّجْمُ الْمُضِيءُ الَّذِي يَثْقُبُ ظَلَامَ اللَّيْلِ بِنُورِهِ', 'Bintang yang bersinar terang menembus gelap malam'],
+          ['يَوْمَ تُبْلَى السَّرَائِرُ', 'يَوْمَ تُخْتَبَرُ وَتُكْشَفُ خَفَايَا الْقُلُوبِ وَالْأَعْمَالِ', 'Hari Kiamat saat segala rahasia hati ditampakkan'],
+          ['السَّمَاءِ ذَاتِ الرَّجْعِ', 'الْمَطَرُ الَّذِي يَتَكَرَّرُ نُزُولُهُ مَرَّةً بَعْدَ أُخْرَى', 'Langit yang menurunkan hujan berulang kali'],
+          ['الْأَرْضِ ذَاتِ الصَّدْعِ', 'الْأَرْضُ الَّتِي تَتَشَقَّقُ عَنِ النَّبَاتِ وَالزَّرْعِ', 'Bumi yang terbelah untuk menumbuhkan tanaman']
+        ]
+      },
+      {
+        id: 'bab2',
+        badge: 'Surah 2',
+        arabicTitle: 'تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        indoTitle: 'Tafsir Surah Al-A\'la (Makkiyah • 19 Ayat)',
+        summary: 'Surah Al-A\'la memerintahkan untuk menyucikan nama Allah Yang Mahatinggi dari segala kekurangan, menjelaskan kesempurnaan penciptaan dan hidayah-Nya, serta menekankan bahwa kehidupan akhirat jauh lebih baik dan kekal daripada dunia.',
+        kaidah: [
+          'Nabi ﷺ disunnahkan membaca Surah Al-A\'la dalam shalat Witir (bersama Al-Kafirun dan Al-Ikhlas) serta pada rakaat pertama shalat Jumat dan shalat Id (bersama Al-Ghasyiyah). Hukum shalat Witir adalah Sunnah Muakkadah.',
+          'Hidayah Allah terbagi menjadi hidayah kauniyah (petunjuk naluri alamiah kepada seluruh makhluk seperti lebah dan hewan mencari makan) dan hidayah syar\'iyah (petunjuk agama melalui wahyu).',
+          'Tumbuh-tumbuhan yang awalnya hijau segar lalu berubah menjadi kering kehitaman (غُثَاءً أَحْوَى) merupakan perumpamaan kefanaan dan cepat hilangnya kenikmatan dunia.',
+          'Keberuntungan (الْفَلَاحُ) diraih oleh orang yang menyucikan diri (تَزَكَّى) dari syirik dan maksiat, mengingat nama Tuhannya, serta mendirikan shalat.'
+        ],
+        tableHeaders: ['Lafaz / Ayat', 'Makna Tafsir', 'Faedah / Kandungan'],
+        tableRows: [
+          ['سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى', 'نَزِّهِ اللَّهَ عَنْ كُلِّ نَقْصٍ وَعَيْبٍ وَشَرِيكٍ', 'Perintah bertasbih menyucikan Allah dari sekutu & cacat'],
+          ['قَدَّرَ فَهَدَى', 'قَدَّرَ لِكُلِّ مَخْلُوقٍ مَا يُنَاسِبُهُ وَهَدَاهُ إِلَى مَعَاشِهِ', 'Hidayah kauniyah & syar\'iyah bagi seluruh makhluk'],
+          ['غُثَاءً أَحْوَى', 'نَبَاتًا يَابِسًا هَشِيمًا يَمِيلُ إِلَى السَّوَادِ بَعْدَ الْخُضْرَةِ', 'Gambaran kefanaan dunia seperti tanaman mengering'],
+          ['وَالْآخِرَةُ خَيْرٌ وَأَبْقَى', 'نَعِيمُ الْآخِرَةِ أَفْضَلُ وَأَدْوَمُ مِنَ الدُّنْيَا الْفَانِيَةِ', 'Akhirat lebih utama dan kekal dibanding dunia']
+        ]
+      }
+    ];
+
+    // 2. BANK SOAL TAFSIR LENGKAP (35 SOAL + KUNCI JAWABAN & PEMBAHASAN)
+    const QUESTIONS_DATA = [
+      // ==================== SURAH AT-TARIQ (17 SOAL) ====================
+      {
+        id: 1, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا نَوْعُ سُورَةِ الطَّارِقِ مِنْ حَيْثُ زَمَنُ النُّزُولِ؟',
+        options: { a: 'سُورَةٌ مَكِّيَّةٌ', b: 'سُورَةٌ مَدَنِيَّةٌ', c: 'مُخْتَلَفٌ فِيهَا', d: 'نَزَلَتْ بَعْدَ الْهِجْرَةِ' },
+        answer: 'a',
+        explanation: 'Surah At-Tariq tergolong surah Makkiyah karena diturunkan sebelum peristiwa hijrah Nabi ﷺ ke Madinah.'
+      },
+      {
+        id: 2, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا مَعْنَى كَلِمَةِ ((الطَّارِقِ)) فِي اللُّغَةِ الْعَرَبِيَّةِ؟',
+        options: { a: 'الشَّمْسُ الْمُشْرِقَةُ نَهَارًا', b: 'الْقَمَرُ الْمُنِيرُ', c: 'كُلُّ مَا أَتَى لَيْلًا', d: 'السَّحَابُ الْمُمْطِرُ' },
+        answer: 'c',
+        explanation: 'Secara bahasa Arab, kata At-Tariq bermakna segala sesuatu yang datang pada waktu malam.'
+      },
+      {
+        id: 3, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْمَقْصُودُ بِقَوْلِهِ تَعَالَى: ﴿النَّجْمُ الثَّاقِبُ﴾؟',
+        options: { a: 'الْكَوْكَبُ الْمُظْلِمُ', b: 'النَّجْمُ الْمُضِيءُ الَّذِي يَثْقُبُ ظَلَامَ اللَّيْلِ بِنُورِهِ', c: 'الشِّهَابُ السَّاقِطُ', d: 'الْقَمَرُ عِنْدَ الْكُسُوفِ' },
+        answer: 'b',
+        explanation: 'An-Najm Ats-Tsaqib adalah bintang yang bersinar terang hingga cahayanya menembus kegelapan malam.'
+      },
+      {
+        id: 4, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَاذَا تَدُلُّ عَلَيْهِ الْآيَةُ الرَّابِعَةُ: ﴿إِنْ كُلُّ نَفْسٍ لَمَّا عَلَيْهَا حَافِظٌ﴾؟',
+        options: { a: 'أَنَّ الْإِنْسَانَ مَتْرُوكٌ بِلَا رَقِيبٍ', b: 'أَنَّ لِكُلِّ نَفْسٍ مَلَكًا يَحْفَظُهَا وَيُحْصِي أَعْمَالَهَا', c: 'أَنَّ الْمَلَائِكَةَ تَحْفَظُ الْمُؤْمِنِينَ فَقَطْ', d: 'أَنَّ الْإِنْسَانَ يَحْفَظُ نَفْسَهُ بِنَفْسِهِ' },
+        answer: 'b',
+        explanation: 'Ayat ke-4 menegaskan bahwa setiap jiwa memiliki malaikat penjaga dan pengawas yang mencatat seluruh amalnya.'
+      },
+      {
+        id: 5, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مِنْ أَيِّ شَيْءٍ خُلِقَ الْإِنْسَانُ كَمَا جَاءَ فِي الْآيَةِ السَّادِسَةِ؟',
+        options: { a: 'مِنْ نُورٍ سَاطِعٍ', b: 'مِنْ رِيحٍ عَاصِفَةٍ', c: 'مِنْ مَاءٍ دَافِقٍ (الْمَنِيِّ الْمُنْصَبِّ)', d: 'مِنْ حَجَرٍ صَلْبٍ' },
+        answer: 'c',
+        explanation: 'Dalam ayat ke-6 (خُلِقَ مِنْ مَاءٍ دَافِقٍ) dijelaskan bahwa manusia diciptakan dari air mani yang memancar.'
+      },
+      {
+        id: 6, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْمَعْنَى الرَّاجِحُ لِقَوْلِهِ تَعَالَى: ﴿إِنَّهُ عَلَى رَجْعِهِ لَقَادِرٌ﴾؟',
+        options: { a: 'إِنَّ اللَّهَ قَادِرٌ عَلَى إِعَادَةِ الْإِنْسَانِ حَيًّا بَعْدَ مَوْتِهِ لِلْبَعْثِ', b: 'إِنَّ الْإِنْسَانَ قَادِرٌ عَلَى الرُّجُوعِ إِلَى بَيْتِهِ', c: 'إِنَّ الْمَطَرَ يَرْجِعُ إِلَى السَّمَاءِ', d: 'إِنَّ الشَّمْسَ تَرْجِعُ فِي الْمَسَاءِ' },
+        answer: 'a',
+        explanation: 'Makna yang rajih adalah Allah Mahakuasa mengembalikan manusia menjadi hidup kembali setelah kematiannya untuk dibangkitkan.'
+      },
+      {
+        id: 7, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْمَقْصُودُ بِقَوْلِهِ تَعَالَى: ﴿يَوْمَ تُبْلَى السَّرَائِرُ﴾؟',
+        options: { a: 'يَوْمُ الْجُمُعَةِ فِي الدُّنْيَا', b: 'يَوْمُ الْقِيَامَةِ حِينَ تُخْتَبَرُ وَتُكْشَفُ خَفَايَا الْقُلُوبِ وَالْأَعْمَالِ', c: 'يَوْمُ نُزُولِ الْمَطَرِ', d: 'يَوْمُ وِلَادَةِ الْإِنْسَانِ' },
+        answer: 'b',
+        explanation: 'Maksudnya adalah hari Kiamat ketika segala rahasia hati, niat, dan amal yang tersembunyi diuji dan disingkap.'
+      },
+      {
+        id: 8, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْمَقْصُودُ بِقَوْلِهِ تَعَالَى: ﴿فَمَا لَهُ مِنْ قُوَّةٍ وَلَا نَاصِرٍ﴾؟',
+        options: { a: 'لَا يَمْلِكُ الْإِنْسَانُ يَوْمَ الْقِيَامَةِ قُوَّةً يَدْفَعُ بِهَا الْعَذَابَ وَلَا مُعِينَ يَنْصُرُهُ', b: 'أَنَّ الْإِنْسَانَ قَوِيٌّ فِي الدُّنْيَا', c: 'أَنَّ لَهُ أَنْصَارًا كَثِيرِينَ فِي الْآخِرَةِ', d: 'أَنَّهُ يَسْتَطِيعُ الْفِرَارَ مِنَ الْحِسَابِ' },
+        answer: 'a',
+        explanation: 'Pada hari Kiamat manusia tidak memiliki kekuatan diri untuk menolak azab dan tidak pula penolong dari luar dirinya.'
+      },
+      {
+        id: 9, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْمُرَادُ بِقَوْلِهِ تَعَالَى: ﴿وَالْأَرْضِ ذَاتِ الصَّدْعِ﴾؟',
+        options: { a: 'الْأَرْضُ الْجَافَّةُ الَّتِي لَا تُنْبِتُ', b: 'الْأَرْضُ الَّتِي تَتَشَقَّقُ عَنِ النَّبَاتِ وَالزَّرْعِ', c: 'الْجِبَالُ الشَّاهِقَةُ', d: 'الْبِحَارُ الْعَمِيقَةُ' },
+        answer: 'b',
+        explanation: 'Maksudnya adalah bumi yang terbelah untuk menumbuhkan berbagai macam tumbuh-tumbuhan dan pepohonan.'
+      },
+      {
+        id: 10, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا وَصْفُ الْقُرْآنِ فِي قَوْلِهِ تَعَالَى: ﴿إِنَّهُ لَقَوْلٌ فَصْلٌ ۝ وَمَا هُوَ بِالْهَزْلِ﴾؟',
+        options: { a: 'شِعْرٌ وَخَيَالٌ', b: 'قَوْلٌ يَفْصِلُ بَيْنَ الْحَقِّ وَالْبَاطِلِ، جِدٌّ لَيْسَ فِيهِ لَعِبٌ', c: 'قِصَصٌ لِلتَّسْلِيَةِ فَقَطْ', d: 'كَلَامٌ غَيْرُ وَاضِحٍ' },
+        answer: 'b',
+        explanation: 'Al-Qur\'an disifati sebagai firman pemisah antara kebenaran dan kebatilan yang penuh kesungguhan, bukan senda gurau.'
+      },
+      {
+        id: 11, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'أَيُّ الْعِبَارَاتِ الْآتِيَةِ صَحِيحَةٌ عَنْ سُورَةِ الطَّارِقِ؟',
+        options: { a: 'هِيَ سُورَةٌ مَدَنِيَّةٌ نَزَلَتْ بَعْدَ غَزْوَةِ بَدْرٍ', b: 'تُثْبِتُ الْبَعْثَ وَالْجَزَاءَ وَتُؤَكِّدُ أَنَّ الْقُرْآنَ قَوْلٌ فَصْلٌ', c: 'تَتَحَدَّثُ عَنْ أَحْكَامِ الْمِيرَاثِ وَالطَّلَاقِ', d: 'تُنْكِرُ وُجُودَ الْمَلَائِكَةِ الْحَفَظَةِ' },
+        answer: 'b',
+        explanation: 'Surah At-Tariq menetapkan kepastian hari kebangkitan dan balasan serta menegaskan kebenaran mutlak Al-Qur\'an.'
+      },
+      {
+        id: 12, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا اسْمُ الْمَلَكَيْنِ اللَّذَيْنِ يَكْتُبَانِ أَعْمَالَ الْإِنْسَانِ عَنْ يَمِينِهِ وَعَنْ شِمَالِهِ كَمَا وَرَدَ فِي سُورَةِ ق؟',
+        options: { a: 'جِبْرِيلُ وَمِيكَائِيلُ', b: 'مُنْكَرٌ وَنَكِيرٌ', c: 'رَقِيبٌ وَعَتِيدٌ', d: 'إِسْرَافِيلُ وَمَالِكٌ' },
+        answer: 'c',
+        explanation: 'Dalam Surah Qaf ayat 18 disebutkan dua malaikat pengawas dan pencatat amal yang selalu hadir, yaitu Raqib dan \'Atid.'
+      },
+      {
+        id: 13, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْمَقْصُودُ بِكَلِمَةِ ((الرَّجْعِ)) فِي قَوْلِهِ تَعَالَى: ﴿وَالسَّمَاءِ ذَاتِ الرَّجْعِ﴾؟',
+        options: { a: 'الرِّيَاحُ الشَّدِيدَةُ', b: 'الْمَطَرُ الَّذِي يَتَكَرَّرُ نُزُولُهُ مَرَّةً بَعْدَ أُخْرَى', c: 'النُّجُومُ الثَّابِتَةُ', d: 'الْبَرْقُ وَالرَّعْدُ' },
+        answer: 'b',
+        explanation: 'Ar-Raj\'u bermakna hujan yang turun dari langit secara berulang-ulang dari waktu ke waktu.'
+      },
+      {
+        id: 14, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْأَعْمَالُ الَّتِي يُسَجِّلُهَا الْمَلَائِكَةُ كَمَا جَاءَ فِي الشَّرْحِ؟',
+        options: { a: 'الْحَسَنَاتُ فَقَطْ دُونَ السَّيِّئَاتِ', b: 'الْأَقْوَالُ الظَّاهِرَةُ فَقَطْ', c: 'جَمِيعُ أَعْمَالِ الْإِنْسَانِ وَأَقْوَالِهِ مِنْ خَيْرٍ وَشَرٍّ', d: 'أَعْمَالُ اللَّيْلِ فَقَطْ' },
+        answer: 'c',
+        explanation: 'Para malaikat pencatat menulis seluruh ucapan dan perbuatan manusia, baik berupa kebaikan maupun keburukan.'
+      },
+      {
+        id: 15, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْحِكَمُ الَّتِي يُمْكِنُ اسْتِنْبَاطُهَا مِنْ تَذْكِيرِ الْإِنْسَانِ بِأَصْلِ خَلْقِهِ؟',
+        options: { a: 'الْكِبْرُ وَالتَّعَالِي عَلَى النَّاسِ', b: 'التَّوَاضُعُ وَتَرْكُ الْكِبْرِ وَالْإِيمَانُ بِقُدْرَةِ اللَّهِ عَلَى الْبَعْثِ', c: 'الْيَأْسُ مِنْ رَحْمَةِ اللَّهِ', d: 'الْغَفْلَةُ عَنِ الْآخِرَةِ' },
+        answer: 'b',
+        explanation: 'Mengingat asal penciptaan dari setetes air mani mendidik manusia untuk rendah hati dan meyakini kuasa Allah membangkitkannya.'
+      },
+      {
+        id: 16, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْأَقْوَالُ الَّتِي ذَكَرَهَا الشَّرْحُ فِي مَعْنَى إِعَادَةِ الْخَلْقِ فِي الْآيَةِ الثَّامِنَةِ: ﴿إِنَّهُ عَلَى رَجْعِهِ لَقَادِرٌ﴾؟',
+        options: { a: 'إِعَادَةُ الْإِنْسَانِ حَيًّا بَعْدَ مَوْتِهِ لِلْبَعْثِ، وَقِيلَ: رَدُّ الْمَاءِ فِي الصُّلْبِ، وَالرَّاجِحُ الْأَوَّلُ', b: 'إِعَادَةُ الشَّبَابِ فِي الدُّنْيَا فَقَطْ', c: 'إِعَادَةُ الْأَمْوَالِ الضَّائِعَةِ', d: 'إِعَادَةُ السُّفُنِ إِلَى الْمِينَاءِ' },
+        answer: 'a',
+        explanation: 'Ulama menyebutkan dua pendapat: mengembalikan manusia hidup untuk hari kebangkitan (pendapat terkuat/rajih) dan mengembalikan air mani ke tulang sulbi.'
+      },
+      {
+        id: 17, dars: 'bab1', darsName: 'Surah 1: تَفْسِيرُ سُورَةِ الطَّارِقِ',
+        q: 'مَا الْمَعْنَى الَّذِي يُسْتَفَادُ مِنَ الْآيَتَيْنِ: ﴿وَالسَّمَاءِ ذَاتِ الرَّجْعِ ۝ وَالْأَرْضِ ذَاتِ الصَّدْعِ﴾؟',
+        options: { a: 'إِثْبَاتُ قُدْرَةِ اللَّهِ عَلَى الْبَعْثِ كَمَا يُحْيِي الْأَرْضَ الْمَيْتَةَ بِالْمَطَرِ وَالنَّبَاتِ', b: 'الْحَثُّ عَلَى التِّجَارَةِ وَالسَّفَرِ', c: 'بَيَانُ أَحْكَامِ الزَّكَاةِ', d: 'وُجُوبُ بِنَاءِ الْمَسَاجِدِ' },
+        answer: 'a',
+        explanation: 'Sumpah Allah dengan langit yang menurunkan hujan dan bumi yang menumbuhkan tanaman menjadi bukti nyata kuasa-Nya menghidupkan kembali orang mati.'
+      },
+
+      // ==================== SURAH AL-A'LA (18 SOAL) ====================
+      {
+        id: 18, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا مَعْنَى قَوْلِهِ تَعَالَى: ﴿سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى﴾؟',
+        options: { a: 'اسْأَلِ اللَّهَ الرِّزْقَ', b: 'نَزِّهِ اللَّهَ تَعَالَى عَنْ كُلِّ نَقْصٍ وَعَيْبٍ وَشَرِيكٍ', c: 'اذْكُرْ نِعَمَ الدُّنْيَا', d: 'اقْرَأِ الْقُرْآنَ بِصَوْتٍ مُرْتَفِعٍ' },
+        answer: 'b',
+        explanation: 'Maknanya adalah perintah menyucikan Allah Yang Mahatinggi dari segala sifat kekurangan, cacat, dan sekutu.'
+      },
+      {
+        id: 19, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا السُّوَرُ الثَّلَاثُ الَّتِي كَانَ النَّبِيُّ ﷺ يَقْرَأُهَا فِي صَلَاةِ الْوِتْرِ؟',
+        options: { a: 'الْفَاتِحَةُ وَالْبَقَرَةُ وَآلُ عِمْرَانَ', b: 'الْأَعْلَى وَالْكَافِرُونَ وَالْإِخْلَاصُ', c: 'الضُّحَى وَالشَّرْحُ وَالتِّينُ', d: 'الْفَلَقُ وَالنَّاسُ وَالْكَوْثَرُ' },
+        answer: 'b',
+        explanation: 'Dalam shalat Witir 3 rakaat, Nabi ﷺ biasa membaca Surah Al-A\'la (rakaat 1), Al-Kafirun (rakaat 2), dan Al-Ikhlas (rakaat 3).'
+      },
+      {
+        id: 20, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْحُكْمُ الصَّحِيحُ لِصَلَاةِ الْوِتْرِ كَمَا ذَكَرَ الْمُحَاضِرُ؟',
+        options: { a: 'فَرْضُ عَيْنٍ', b: 'فَرْضُ كِفَايَةٍ', c: 'سُنَّةٌ مُؤَكَّدَةٌ', d: 'مُبَاحٌ' },
+        answer: 'c',
+        explanation: 'Hukum shalat Witir menurut jumhur ulama adalah Sunnah Muakkadah (sunnah yang sangat dianjurkan).'
+      },
+      {
+        id: 21, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا السُّورَةُ الَّتِي كَانَ النَّبِيُّ ﷺ يَقْرَأُهَا مَعَ سُورَةِ الْأَعْلَى فِي صَلَاةِ الْعِيدِ وَالْجُمُعَةِ؟',
+        options: { a: 'سُورَةُ الْغَاشِيَةِ', b: 'سُورَةُ الْكَافِرُونَ', c: 'سُورَةُ النَّبَأِ', d: 'سُورَةُ الْمُلْكِ' },
+        answer: 'a',
+        explanation: 'Nabi ﷺ sering membaca Surah Al-A\'la pada rakaat pertama dan Surah Al-Ghasyiyah pada rakaat kedua dalam shalat Jumat dan shalat Id.'
+      },
+      {
+        id: 22, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْقَوْلُ الَّذِي اخْتَارَهُ جُمْهُورُ الْمُفَسِّرِينَ فِي نَوْعِ سُورَةِ الْأَعْلَى؟',
+        options: { a: 'سُورَةٌ مَدَنِيَّةٌ', b: 'سُورَةٌ مَكِّيَّةٌ', c: 'نَزَلَتْ فِي الطَّائِفِ', d: 'نَزَلَتْ فِي تَبُوكَ' },
+        answer: 'b',
+        explanation: 'Mayoritas (jumhur) ahli tafsir berpendapat bahwa Surah Al-A\'la adalah surah Makkiyah.'
+      },
+      {
+        id: 23, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْمَقْصُودُ بِقَوْلِهِ تَعَالَى: ﴿الَّذِي خَلَقَ فَسَوَّى﴾؟',
+        options: { a: 'خَلَقَ الْمَخْلُوقَاتِ فَأَتْقَنَ خَلْقَهَا وَأَحْسَنَ تَصْوِيرَهَا', b: 'خَلَقَ السَّمَاءَ بِلَا نُجُومٍ', c: 'سَوَّى الْأَرْضَ بِلَا جِبَالٍ', d: 'خَلَقَ الْإِنْسَانَ ضَعِيفًا' },
+        answer: 'a',
+        explanation: 'Maksudnya Allah menciptakan seluruh makhluk lalu menyempurnakan dan membaguskan bentuk serta susunannya.'
+      },
+      {
+        id: 24, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْمَقْصُودُ بِالْهِدَايَةِ فِي قَوْلِهِ تَعَالَى: ﴿وَالَّذِي قَدَّرَ فَهَدَى﴾ كَمَا وَرَدَ فِي التَّفْسِيرِ؟',
+        options: { a: 'هِدَايَةُ الطَّرِيقِ فِي السَّفَرِ فَقَطْ', b: 'هِدَايَةُ الْمَخْلُوقَاتِ إِلَى مَصَالِحِهَا وَمَعَاشِهَا (الْهِدَايَةُ الْكَوْنِيَّةُ وَالشَّرْعِيَّةُ)', c: 'الْهِدَايَةُ لِلْأَنْبِيَاءِ فَقَطْ', d: 'تَعْلِيمُ الْكِتَابَةِ فَقَطْ' },
+        answer: 'b',
+        explanation: 'Maksudnya Allah memberi petunjuk kepada setiap makhluk menuju kemaslahatan dan cara hidupnya (meliputi hidayah kauniyah dan syar\'iyah).'
+      },
+      {
+        id: 25, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَاذَا يُفِيدُ تَحَوُّلُ النَّبَاتِ مِنَ الْخُضْرَةِ إِلَى الْجَفَافِ وَالسَّوَادِ فِي الْآيَتَيْنِ الرَّابِعَةِ وَالْخَامِسَةِ؟',
+        options: { a: 'بَيَانُ فَضْلِ الزِّرَاعَةِ', b: 'تَمْثِيلٌ لِفَنَاءِ الدُّنْيَا وَزَوَالِ نَعِيمِهَا السَّرِيعِ', c: 'الْحَثُّ عَلَى ادِّخَارِ الطَّعَامِ', d: 'بَيَانُ فُصُولِ السَّنَةِ' },
+        answer: 'b',
+        explanation: 'Perubahan rumput dari hijau segar menjadi kering kehitaman mengisyaratkan kefanaan dunia dan cepat sirnanya kenikmatan duniawi.'
+      },
+      {
+        id: 26, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْمُرَادُ بِقَوْلِهِ تَعَالَى: ﴿وَالْآخِرَةُ خَيْرٌ وَأَبْقَى﴾؟',
+        options: { a: 'الدُّنْيَا أَفْضَلُ مِنَ الْآخِرَةِ', b: 'نَعِيمُ الْآخِرَةِ أَفْضَلُ وَأَدْوَمُ مِنْ نَعِيمِ الدُّنْيَا الْفَانِيَةِ', c: 'الدُّنْيَا وَالْآخِرَةُ مُتَسَاوِيَتَانِ', d: 'الْآخِرَةُ لِلْأَغْنِيَاءِ فَقَطْ' },
+        answer: 'b',
+        explanation: 'Kenikmatan di akhirat jauh lebih utama kualitasnya dan kekal abadi dibandingkan kenikmatan dunia yang sementara.'
+      },
+      {
+        id: 27, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'أَيُّ الْعِبَارَاتِ الْآتِيَةِ صَحِيحَةٌ فِيمَا يَتَعَلَّقُ بِفَضَائِلِ سُورَةِ الْأَعْلَى؟',
+        options: { a: 'يُسَنُّ قِرَاءَتُهَا فِي صَلَاةِ الْجُمُعَةِ وَالْعِيدَيْنِ وَالْوِتْرِ', b: 'لَا تُقْرَأُ إِلَّا فِي صَلَاةِ الْجَنَازَةِ', c: 'يُكْرَهُ قِرَاءَتُهَا فِي الصَّلَاةِ الْجَهْرِيَّةِ', d: 'تُقْرَأُ فِي الرَّكْعَةِ الْأَخِيرَةِ مِنَ الْوِتْرِ' },
+        answer: 'a',
+        explanation: 'Di antara keutamaan Surah Al-A\'la adalah disunnahkan membacanya dalam shalat Jumat, shalat Id, dan rakaat pertama shalat Witir.'
+      },
+      {
+        id: 28, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا مَعْنَى ((سَبِّحْ)) فِي أَوَّلِ سُورَةِ الْأَعْلَى؟',
+        options: { a: 'نَزِّهْ وَقَدِّسْ', b: 'اسْتَغْفِرْ وَتُبْ', c: 'اقْرَأْ وَتَعَلَّمْ', d: 'اصْبِرْ وَاحْتَسِبْ' },
+        answer: 'a',
+        explanation: 'Kata "Sabbih" (سَبِّحْ) bermakna sucikanlah dan agungkanlah Allah dari segala kekurangan.'
+      },
+      {
+        id: 29, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَاذَا تَعْنِي عِبَارَةُ ((غُثَاءً أَحْوَى))؟',
+        options: { a: 'شَجَرًا مُثْمِرًا أَخْضَرَ', b: 'نَبَاتًا يَابِسًا هَشِيمًا يَمِيلُ إِلَى السَّوَادِ بَعْدَ الْخُضْرَةِ', c: 'مَاءً عَذْبًا جَارِيًا', d: 'رَمْلًا أَبْيَضَ نَاعِمًا' },
+        answer: 'b',
+        explanation: 'Ghutsa\'an Ahwa berarti rerumputan atau tanaman yang telah mengering rapuh dan berwarna kehitaman setelah sebelumnya hijau segar.'
+      },
+      {
+        id: 30, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْمَعْنَيَانِ اللَّذَانِ ذُكِرَا فِي التَّفْسِيرِ لِقَوْلِهِ تَعَالَى: ﴿فَلَا تَنْسَى﴾؟',
+        options: { a: 'حِفْظُ اللَّهِ لِلْقُرْآنِ فِي قَلْبِ النَّبِيِّ ﷺ فَلَا يَنْسَاهُ، وَالنَّهْيُ عَنْ تَرْكِ الْعَمَلِ بِهِ', b: 'نِسْيَانُ أُمُورِ الدُّنْيَا فَقَطْ', c: 'نِسْيَانُ الْأَعْدَاءِ', d: 'تَرْكُ الصَّلَاةِ عِنْدَ السَّفَرِ' },
+        answer: 'a',
+        explanation: 'Dua makna tersebut adalah: (1) jaminan Allah menjaga hafalan Al-Qur\'an di hati Nabi ﷺ agar tidak terlupa, dan (2) larangan melupakan/meninggalkan pengamalannya.'
+      },
+      {
+        id: 31, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْأُمُورُ الَّتِي يَجِبُ تَنْزِيهُ اللَّهِ عَنْهَا؟',
+        options: { a: 'عَنِ الشَّرِيكِ وَالنَّقْصِ وَالْعَيْبِ وَالْعَجْزِ وَمُشَابَهَةِ الْمَخْلُوقَاتِ', b: 'عَنِ الْعِلْمِ وَالْقُدْرَةِ', c: 'عَنِ الرَّحْمَةِ وَالْمَغْفِرَةِ', d: 'عَنِ الْخَلْقِ وَالرِّزْقِ' },
+        answer: 'a',
+        explanation: 'Allah wajib disucikan dari sekutu, segala bentuk kekurangan, cacat, kelemahan, serta penyerupaan dengan makhluk-Nya.'
+      },
+      {
+        id: 32, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْأَمْثِلَةُ الَّتِي ذُكِرَتْ فِي التَّفْسِيرِ لِلْهِدَايَةِ الْكَوْنِيَّةِ؟',
+        options: { a: 'هِدَايَةُ النَّحْلِ لِصُنْعِ الْعَسَلِ، وَهِدَايَةُ الطُّيُورِ وَالْحَيَوَانَاتِ لِطَلَبِ الرِّزْقِ وَالْمَأْوَى', b: 'إِنْزَالُ الْكُتُبِ السَّمَاوِيَّةِ فَقَطْ', c: 'إِرْسَالُ الرُّسُلِ لِلْبَشَرِ فَقَطْ', d: 'بِنَاءُ الْمَدَارِسِ وَالْجَامِعَاتِ' },
+        answer: 'a',
+        explanation: 'Contoh hidayah kauniyah adalah naluri alami yang Allah berikan kepada lebah membuat madu serta hewan-hewan mencari makan dan tempat tinggal.'
+      },
+      {
+        id: 33, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْمَعْنَى الَّذِي ذُكِرَ فِي التَّفْسِيرِ لِقَوْلِهِ تَعَالَى: ﴿إِنَّهُ يَعْلَمُ الْجَهْرَ وَمَا يَخْفَى﴾؟',
+        options: { a: 'أَنَّ اللَّهَ يَعْلَمُ مَا يُعْلِنُهُ الْعِبَادُ مِنْ أَقْوَالٍ وَأَفْعَالٍ وَمَا يُسِرُّونَهُ فِي قُلُوبِهِمْ', b: 'أَنَّ اللَّهَ يَعْلَمُ الْأَصْوَاتَ الْمُرْتَفِعَةَ فَقَطْ', c: 'أَنَّ الْمَلَائِكَةَ تَعْلَمُ الْغَيْبَ كُلَّهُ', d: 'أَنَّ الْإِنْسَانَ يَعْلَمُ مَا فِي قَلْبِ غَيْرِهِ' },
+        answer: 'a',
+        explanation: 'Ilmu Allah meliputi segala sesuatu yang ditampakkan secara terang-terangan maupun yang tersembunyi di dalam hati.'
+      },
+      {
+        id: 34, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْأَعْمَالُ الَّتِي تَدُلُّ عَلَى الْفَلَاحِ فِي الْآيَتَيْنِ الرَّابِعَةَ عَشْرَةَ وَالْخَامِسَةَ عَشْرَةَ؟',
+        options: { a: 'تَزْكِيَةُ النَّفْسِ مِنَ الشِّرْكِ وَالْمَعَاصِي، وَذِكْرُ اسْمِ اللَّهِ، وَإِقَامَةُ الصَّلَاةِ', b: 'جَمْعُ الْأَمْوَالِ الْكَثِيرَةِ فَقَطْ', c: 'التَّفَاخُرُ بِالْأَنْسَابِ', d: 'الِانْشِغَالُ بِالدُّنْيَا عَنِ الْعِبَادَةِ' },
+        answer: 'a',
+        explanation: 'Dalam ayat 14-15 (قَدْ أَفْلَحَ مَنْ تَزَكَّى ۝ وَذَكَرَ اسْمَ رَبِّهِ فَصَلَّى), ciri orang beruntung adalah menyucikan diri, berzikir kepada Allah, dan mendirikan shalat.'
+      },
+      {
+        id: 35, dars: 'bab2', darsName: 'Surah 2: تَفْسِيرُ سُورَةِ الْأَعْلَى',
+        q: 'مَا الْفَرْقُ بَيْنَ حَالِ الْكَافِرِينَ وَحَالِ الْمُؤْمِنِينَ الْعُصَاةِ فِي النَّارِ كَمَا وَرَدَ فِي التَّفْسِيرِ؟',
+        options: { a: 'الْكَافِرُونَ مُخَلَّدُونَ فِي النَّارِ أَبَدًا، أَمَّا الْمُؤْمِنُونَ الْعُصَاةُ فَلَا يُخَلَّدُونَ فِيهَا بَلْ يَخْرُجُونَ مِنْهَا', b: 'كِلَاهُمَا يُخَلَّدَانِ فِي النَّارِ أَبَدًا', c: 'الْكَافِرُونَ يَخْرُجُونَ مِنَ النَّارِ بَعْدَ مُدَّةٍ', d: 'لَا فَرْقَ بَيْنَهُمَا فِي الْعَذَابِ' },
+        answer: 'a',
+        explanation: 'Orang kafir kekal di dalam neraka selama-lamanya, sedangkan orang beriman yang bermaksiat tidak kekal di neraka dan akan dikeluarkan menuju surga setelah dibersihkan dosanya.'
+      }
+    ];
+
+    // 3. STATE MANAGEMENT
+    let state = {
+      currentView: 'home',
+      activeMateriId: 'bab1',
+      quizFilter: 'all',
+      quizQuestions: [],
+      currentIndex: 0,
+      userAnswers: {},
+      instantFeedback: true,
+      slideDirection: 'right'
+    };
+
+    const OPTION_LABELS = { a: 'أ', b: 'ب', c: 'ج', d: 'د' };
+
+    // 4. INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      renderBabGrid();
+      renderMateriTabs();
+      renderMateriContent('bab1');
+      setupKeyboardAndTouch();
+    });
+
+    function navigateTo(view) {
+      state.currentView = view;
+      ['home', 'materi', 'quiz', 'result'].forEach(v => {
+        document.getElementById(`view-${v}`).classList.add('hidden');
+      });
+      document.getElementById(`view-${view}`).classList.remove('hidden');
+
+      const navHome = document.getElementById('nav-home-btn');
+      const navMateri = document.getElementById('nav-materi-btn');
+      if (view === 'materi') {
+        navMateri.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-goldWarm-500 text-emeraldDeep-950 shadow-sm flex items-center gap-1.5';
+        navHome.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-emeraldDeep-900 hover:bg-emeraldDeep-50';
+      } else {
+        navHome.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-emeraldDeep-900 text-white shadow-sm';
+        navMateri.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-emeraldDeep-900 bg-goldWarm-100/90 hover:bg-goldWarm-100 border border-goldWarm-500/30 flex items-center gap-1.5';
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 5. RENDER HOME BAB CARDS
+    function renderBabGrid() {
+      const grid = document.getElementById('dars-grid');
+      grid.innerHTML = MATERI_DATA.map((bab) => {
+        const count = QUESTIONS_DATA.filter(q => q.dars === bab.id).length;
+        return `
+        <div class="group bg-white rounded-2xl border border-emeraldDeep-100 hover:border-emeraldDeep-600 p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-1 rounded-lg bg-emeraldDeep-50 text-emeraldDeep-800 text-xs font-extrabold">${bab.badge}</span>
+              <span class="text-xs font-semibold text-emerald-700/70">${count} Soal</span>
+            </div>
+            <h4 class="arabic-text text-xl font-bold text-emeraldDeep-900 mb-1">${bab.arabicTitle}</h4>
+            <p class="text-sm font-bold text-slate-800">${bab.indoTitle}</p>
+            <p class="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">${bab.summary}</p>
+          </div>
+          <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center gap-2">
+            <button onclick="startQuiz('${bab.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white text-xs font-bold transition-colors">
+              Mulai Kuis (${count} Soal)
+            </button>
+            <button onclick="openMateri('${bab.id}')" class="py-2.5 px-3 rounded-xl bg-goldWarm-50 hover:bg-goldWarm-100 text-goldWarm-700 text-xs font-bold transition-colors" title="Baca Ringkasan Materi">
+              Materi
+            </button>
+          </div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    // 6. MATERI SECTION LOGIC
+    function openMateri(babId) {
+      state.activeMateriId = babId;
+      navigateTo('materi');
+      renderMateriTabs();
+      renderMateriContent(babId);
+    }
+
+    function renderMateriTabs() {
+      const tabs = document.getElementById('materi-tabs');
+      tabs.innerHTML = MATERI_DATA.map(d => {
+        const active = d.id === state.activeMateriId;
+        return `
+          <button onclick="openMateri('${d.id}')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+            active
+              ? 'bg-emeraldDeep-900 text-white shadow-sm'
+              : 'bg-white text-slate-600 hover:bg-emeraldDeep-50 border border-emeraldDeep-100'
+          }">
+            ${d.badge}: ${d.indoTitle.split('(')[0].trim()}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMateriContent(babId) {
+      const bab = MATERI_DATA.find(d => d.id === babId) || MATERI_DATA[0];
+      const count = QUESTIONS_DATA.filter(q => q.dars === bab.id).length;
+      const container = document.getElementById('materi-content');
+
+      container.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-emeraldDeep-100">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-lg bg-goldWarm-100 text-goldWarm-700 text-xs font-extrabold mb-2">${bab.badge}</span>
+            <h3 class="text-xl sm:text-2xl font-extrabold text-emeraldDeep-900">${bab.indoTitle}</h3>
+          </div>
+          <div class="arabic-text text-xl sm:text-2xl font-bold text-emeraldDeep-800 bg-emeraldDeep-50/70 px-5 py-2.5 rounded-2xl border border-emeraldDeep-100 self-start md:self-auto">
+            ${bab.arabicTitle}
+          </div>
+        </div>
+
+        <!-- Pengertian Umum -->
+        <div class="bg-mintBg rounded-2xl p-5 border border-emeraldDeep-100/80">
+          <h4 class="text-xs font-extrabold uppercase tracking-wider text-emeraldDeep-800 mb-1.5">Ringkasan Kandungan Surah</h4>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">${bab.summary}</p>
+        </div>
+
+        <!-- Kaidah Penting -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-emeraldDeep-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-goldWarm-500"></span>
+            <span>Poin Penting & Faedah Tafsir</span>
+          </h4>
+          <ul class="space-y-2.5">
+            ${bab.kaidah.map(item => `
+              <li class="flex items-start gap-3 text-sm text-slate-700 bg-white p-3.5 rounded-xl border border-slate-100 shadow-2xs">
+                <span class="mt-0.5 w-5 h-5 rounded-full bg-emeraldDeep-100 text-emeraldDeep-900 font-bold text-xs flex items-center justify-center shrink-0">✓</span>
+                <span class="leading-relaxed">${item}</span>
+              </li>
+            `).join('')}
+          </ul>
+        </div>
+
+        <!-- Tabel Rincian & Contoh -->
+        <div class="space-y-3">
+          <h4 class="text-sm font-extrabold text-emeraldDeep-900 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emeraldDeep-800"></span>
+            <span>Tabel Mufradat & Kandungan Ayat</span>
+          </h4>
+          <div class="overflow-x-auto rounded-2xl border border-emeraldDeep-100">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-emeraldDeep-900 text-white text-xs uppercase tracking-wider">
+                  ${bab.tableHeaders.map(h => `<th class="py-3.5 px-4 font-bold">${h}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-emeraldDeep-100 text-sm">
+                ${bab.tableRows.map((row, rIdx) => `
+                  <tr class="${rIdx % 2 === 0 ? 'bg-white' : 'bg-emeraldDeep-50/30'}">
+                    ${row.map(cell => {
+                      const hasArabic = /[\u0600-\u06FF]/.test(cell);
+                      return `<td class="py-3.5 px-4 ${hasArabic ? 'arabic-text text-lg font-bold text-emeraldDeep-950' : 'text-slate-700'}">${cell}</td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CTA Latihan Soal Bab Ini -->
+        <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-emeraldDeep-100">
+          <p class="text-xs sm:text-sm font-medium text-slate-500">Sudah menguasai materi <strong class="text-emeraldDeep-900">${bab.badge}</strong>? Uji pemahamanmu sekarang.</p>
+          <button onclick="startQuiz('${bab.id}')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-goldWarm-500 hover:bg-goldWarm-600 text-emeraldDeep-950 font-extrabold text-sm shadow-md transition-all">
+            Latihan Soal ${bab.badge} (${count} Soal) →
+          </button>
+        </div>
+      `;
+    }
+
+    // 7. QUIZ ENGINE
+    function startQuiz(filter, customList = null) {
+      state.quizFilter = filter;
+      state.instantFeedback = document.getElementById('opt-instant-feedback').checked;
+      const shouldShuffle = document.getElementById('opt-shuffle').checked;
+
+      let list = customList
+        ? [...customList]
+        : (filter === 'all' ? [...QUESTIONS_DATA] : QUESTIONS_DATA.filter(q => q.dars === filter));
+
+      if (shouldShuffle && !customList) {
+        list = list.sort(() => Math.random() - 0.5);
+      }
+
+      state.quizQuestions = list;
+      state.currentIndex = 0;
+      state.userAnswers = {};
+      state.slideDirection = 'right';
+
+      navigateTo('quiz');
+      renderQuizSlide();
+    }
+
+    function restartCurrentQuiz() {
+      startQuiz(state.quizFilter, state.quizQuestions);
+    }
+
+    function retryWrongQuestions() {
+      const wrongList = state.quizQuestions.filter(q => state.userAnswers[q.id] !== q.answer);
+      if (wrongList.length === 0) return;
+      startQuiz('retry', wrongList);
+    }
+
+    function confirmExitQuiz() {
+      if (Object.keys(state.userAnswers).length === 0 || confirm('Keluar dari kuis ini? Progres jawabanmu saat ini akan direset.')) {
+        navigateTo('home');
+      }
+    }
+
+    function renderQuizSlide() {
+      const q = state.quizQuestions[state.currentIndex];
+      const total = state.quizQuestions.length;
+      const selected = state.userAnswers[q.id];
+
+      document.getElementById('quiz-badge').textContent = q.darsName.split(':')[0];
+      document.getElementById('quiz-title').textContent = q.darsName.split(':')[1] || q.darsName;
+      document.getElementById('quiz-counter').textContent = `${state.currentIndex + 1} / ${total}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((state.currentIndex + 1) / total) * 100}%`;
+
+      const pillsContainer = document.getElementById('quiz-pills');
+      pillsContainer.innerHTML = state.quizQuestions.map((item, idx) => {
+        const ans = state.userAnswers[item.id];
+        const isCurrent = idx === state.currentIndex;
+        let pillClass = 'bg-slate-100 text-slate-600 hover:bg-emeraldDeep-100';
+
+        if (ans) {
+          if (state.instantFeedback) {
+            pillClass = ans === item.answer
+              ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+              : 'bg-rose-100 text-rose-800 border border-rose-300';
+          } else {
+            pillClass = 'bg-emeraldDeep-100 text-emeraldDeep-900 border border-emeraldDeep-300';
+          }
+        }
+        if (isCurrent) {
+          pillClass += ' ring-2 ring-goldWarm-500 font-extrabold';
+        }
+
+        return `
+          <button onclick="jumpToSlide(${idx})" class="w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition-all ${pillClass}">
+            ${idx + 1}
+          </button>
+        `;
+      }).join('');
+
+      const activePill = pillsContainer.children[state.currentIndex];
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('slide-enter-right', 'slide-enter-left');
+      void card.offsetWidth;
+      card.classList.add(state.slideDirection === 'right' ? 'slide-enter-right' : 'slide-enter-left');
+
+      const optionsHTML = ['a', 'b', 'c', 'd'].map(key => {
+        if (!q.options[key]) return '';
+        const isSelected = selected === key;
+        const isCorrect = q.answer === key;
+        let btnStyle = 'border-slate-200 bg-white hover:border-emeraldDeep-600 hover:bg-emeraldDeep-50/40 text-emeraldDeep-950';
+        let badgeStyle = 'bg-emeraldDeep-50 text-emeraldDeep-900 border-emeraldDeep-200';
+        let statusIcon = '';
+
+        if (selected) {
+          if (state.instantFeedback) {
+            if (isCorrect) {
+              btnStyle = 'border-emerald-500 bg-emerald-50/80 text-emerald-950 ring-1 ring-emerald-500';
+              badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+              statusIcon = '<span class="text-xs font-extrabold text-emerald-700 mr-auto">✓ Benar</span>';
+            } else if (isSelected && !isCorrect) {
+              btnStyle = 'border-rose-500 bg-rose-50/80 text-rose-950 ring-1 ring-rose-500';
+              badgeStyle = 'bg-rose-600 text-white border-rose-600';
+              statusIcon = '<span class="text-xs font-extrabold text-rose-700 mr-auto">✕ Salah</span>';
+            } else {
+              btnStyle = 'border-slate-100 bg-slate-50/60 text-slate-400 opacity-75';
+            }
+          } else if (isSelected) {
+            btnStyle = 'border-emeraldDeep-800 bg-emeraldDeep-50 text-emeraldDeep-950 ring-1 ring-emeraldDeep-800';
+            badgeStyle = 'bg-emeraldDeep-900 text-white border-emeraldDeep-900';
+          }
+        }
+
+        return `
+          <button onclick="selectOption('${key}')" dir="rtl" class="w-full text-right p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 group ${btnStyle}">
+            <span class="w-9 h-9 rounded-xl border font-arabic text-lg font-bold flex items-center justify-center shrink-0 transition-colors ${badgeStyle}">
+              ${OPTION_LABELS[key]}
+            </span>
+            <span class="arabic-text text-xl sm:text-2xl font-bold flex-1 leading-relaxed">${q.options[key]}</span>
+            ${statusIcon}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackBox = '';
+      if (selected && state.instantFeedback) {
+        const isRight = selected === q.answer;
+        feedbackBox = `
+          <div class="mt-5 p-4 rounded-2xl border ${isRight ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-goldWarm-50 border-goldWarm-500/40 text-emeraldDeep-950'}">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider mb-1 ${isRight ? 'text-emerald-700' : 'text-goldWarm-700'}">
+              <span>${isRight ? '✓ Jawaban Tepat!' : `✕ Kurang Tepat — Kunci Jawaban: (${OPTION_LABELS[q.answer]})`}</span>
+            </div>
+            <p class="text-xs sm:text-sm leading-relaxed">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        <div>
+          <div class="flex items-center justify-between text-xs text-slate-400 font-semibold mb-4">
+            <span>Soal Nomor ${state.currentIndex + 1}</span>
+            <span>Pilih salah satu jawaban (أ / ب / ج / د)</span>
+          </div>
+          
+          <div dir="rtl" class="bg-mintBg border border-emeraldDeep-100 rounded-2xl p-5 sm:p-6 mb-6">
+            <p class="arabic-text text-2xl sm:text-3xl font-bold text-emeraldDeep-950 leading-loose">
+              ${q.q}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            ${optionsHTML}
+          </div>
+        </div>
+        ${feedbackBox}
+      `;
+
+      document.getElementById('btn-prev').disabled = state.currentIndex === 0;
+      const nextBtn = document.getElementById('btn-next');
+      const nextLabel = document.getElementById('btn-next-label');
+
+      if (state.currentIndex === total - 1) {
+        nextLabel.textContent = 'Selesai & Lihat Rangkuman';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-goldWarm-500 hover:bg-goldWarm-600 text-emeraldDeep-950 font-extrabold text-sm transition-all flex items-center gap-2 shadow-md';
+      } else {
+        nextLabel.textContent = 'Selanjutnya';
+        nextBtn.className = 'px-6 py-3 rounded-2xl bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-bold text-sm transition-all flex items-center gap-2 shadow-md';
+      }
+    }
+
+    function selectOption(optionKey) {
+      const q = state.quizQuestions[state.currentIndex];
+      state.userAnswers[q.id] = optionKey;
+      renderQuizSlide();
+    }
+
+    function nextSlide() {
+      if (state.currentIndex < state.quizQuestions.length - 1) {
+        state.slideDirection = 'right';
+        state.currentIndex++;
+        renderQuizSlide();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function prevSlide() {
+      if (state.currentIndex > 0) {
+        state.slideDirection = 'left';
+        state.currentIndex--;
+        renderQuizSlide();
+      }
+    }
+
+    function jumpToSlide(idx) {
+      state.slideDirection = idx >= state.currentIndex ? 'right' : 'left';
+      state.currentIndex = idx;
+      renderQuizSlide();
+    }
+
+    // 8. FINISH & WRONG ANSWERS SUMMARY
+    function finishQuiz() {
+      const total = state.quizQuestions.length;
+      let correctCount = 0;
+      const wrongItems = [];
+
+      state.quizQuestions.forEach((q, idx) => {
+        const userAns = state.userAnswers[q.id];
+        if (userAns === q.answer) {
+          correctCount++;
+        } else {
+          wrongItems.push({ ...q, number: idx + 1, userAns });
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const percent = Math.round((correctCount / total) * 100);
+
+      document.getElementById('score-percent').textContent = `${percent}%`;
+      document.getElementById('score-correct').textContent = correctCount;
+      document.getElementById('score-wrong').textContent = wrongCount;
+      document.getElementById('score-total').textContent = total;
+
+      const heading = document.getElementById('result-heading');
+      if (percent === 100) heading.textContent = 'Mumtaz Jiddan! Sempurna 100%';
+      else if (percent >= 80) heading.textContent = 'Jayyid Jiddan! Hasil Sangat Baik';
+      else if (percent >= 60) heading.textContent = 'Jayyid! Terus Tingkatkan';
+      else heading.textContent = 'Tetap Semangat! Mari Tinjau Kesalahan';
+
+      const retryWrongBtn = document.getElementById('btn-retry-wrong');
+      if (wrongCount === 0) {
+        retryWrongBtn.classList.add('hidden');
+      } else {
+        retryWrongBtn.classList.remove('hidden');
+        retryWrongBtn.textContent = `Ulangi Hanya Soal yang Salah (${wrongCount})`;
+      }
+
+      const summaryContainer = document.getElementById('wrong-summary-container');
+      if (wrongItems.length === 0) {
+        summaryContainer.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-3xl p-8 text-center space-y-2">
+            <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white text-2xl font-bold flex items-center justify-center mx-auto shadow-sm">✓</div>
+            <h3 class="text-xl font-extrabold text-emerald-950">Tidak Ada Jawaban yang Salah!</h3>
+            <p class="text-sm text-emerald-800 max-w-md mx-auto">MasyaAllah, kamu menjawab seluruh ${total} soal Tafsir dengan benar!</p>
+          </div>
+        `;
+      } else {
+        summaryContainer.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-lg sm:text-xl font-extrabold text-emeraldDeep-900">Rangkuman Jawaban Salah & Kunci Jawaban Benar</h3>
+              <p class="text-xs sm:text-sm text-slate-500">Ditemukan <strong class="text-rose-600">${wrongItems.length} soal</strong> yang perlu ditinjau kembali dari total ${total} soal.</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            ${wrongItems.map(item => {
+              const userOptionText = item.userAns && item.options[item.userAns]
+                ? `(${OPTION_LABELS[item.userAns]}) ${item.options[item.userAns]}`
+                : 'Tidak dijawab (Kosong)';
+              const correctOptionText = `(${OPTION_LABELS[item.answer]}) ${item.options[item.answer]}`;
+
+              return `
+                <div class="bg-white rounded-3xl border border-rose-200/80 p-5 sm:p-6 shadow-sm space-y-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-extrabold">Soal No. ${item.number} • ${item.darsName.split(':')[0]}</span>
+                    <span class="text-xs font-bold text-rose-600">${item.userAns ? 'Jawaban Keliru' : 'Belum Dijawab'}</span>
+                  </div>
+
+                  <div dir="rtl" class="bg-mintBg rounded-2xl p-4 border border-slate-100">
+                    <p class="arabic-text text-xl sm:text-2xl font-bold text-emeraldDeep-950">${item.q}</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Jawaban User -->
+                    <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700 mb-1">✕ Jawaban Kamu</div>
+                      <div dir="rtl" class="arabic-text text-lg sm:text-xl font-bold text-rose-950">${userOptionText}</div>
+                    </div>
+
+                    <!-- Kunci Jawaban Benar -->
+                    <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-300">
+                      <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1">✓ Jawaban yang Benar</div>
+                      <div dir="rtl" class="arabic-text text-lg sm:text-xl font-bold text-emerald-950">${correctOptionText}</div>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-xl bg-emeraldDeep-50/60 border border-emeraldDeep-100 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                    <strong class="text-emeraldDeep-900">Pembahasan Tafsir:</strong> ${item.explanation}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      navigateTo('result');
+    }
+
+    // 9. KEYBOARD & TOUCH SWIPE NAVIGATION
+    function setupKeyboardAndTouch() {
+      document.addEventListener('keydown', (e) => {
+        if (state.currentView !== 'quiz') return;
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+      });
+
+      let touchStartX = 0;
+      let touchEndX = 0;
+      const wrapper = document.getElementById('slide-wrapper');
+
+      wrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      wrapper.addEventListener('touchend', (e) => {
+        touchEndX = e.changedTouches[0].screenX;
+        const diff = touchStartX - touchEndX;
+        if (Math.abs(diff) > 55) {
+          if (diff > 0) nextSlide();
+          else prevSlide();
+        }
+      }, { passive: true });
+    }
+  </script>
+</body>
+</html>
